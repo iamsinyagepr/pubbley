@@ -98,7 +98,7 @@ function OrderItems({ navigate }) {
     return cartItems.map(item => (
         <View style={CSS.cardWrapper} key={item.name}>
             <View style={CSS.infoWrapper}>
-                <TouchableOpacity style={{ width: width - 130}} onPress={() => navigate("product view")}>
+                <TouchableOpacity style={{ width: width - 90}} onPress={() => navigate("product view")}>
                     <Text style={CSS.cardTitle}>{item.name}</Text>
                     <Text>{item.description}</Text>
                     <Text style={CSS.price}>+ R{item.price}</Text>
@@ -214,12 +214,12 @@ function CheckOut({ navigation: { goBack, navigate }}) {
 
     return (
         <View style={{ flex: 1, backgroundColor: white }}>
+            <View style={CSS.navWrapper}>
+                <TouchableOpacity style={CSS.backButton} onPress={() => goBack()}>
+                    <IconB name="arrow-back-ios" style={{ marginHorizontal: 16 }} size={25} color={text}  />
+                </TouchableOpacity>
+            </View>
             <ScrollView>
-                <View style={CSS.navWrapper}>
-                    <TouchableOpacity style={CSS.backButton} onPress={() => goBack()}>
-                        <IconB name="arrow-back-ios" style={{ marginHorizontal: 16 }} size={25} color={text}  />
-                    </TouchableOpacity>
-                </View>
                 <View style={CSS.headerWrapper}>
                     <Text style={CSS.title}>Check Out</Text>
                     <Text style={CSS.dateText}>30 January 2020, 15:36</Text>
@@ -240,7 +240,7 @@ function CheckOut({ navigation: { goBack, navigate }}) {
                 </View>
             </ScrollView>
             <View style={CSS.bottomView}>
-                <FlatButton left="See order totals" onPress={toggleDrawer} />
+                <FlatButton left="Confirm Order" right="R41.00" onPress={toggleDrawer} />
             </View>
             {drawer && <Animated.View style={[CSS.blocker, { opacity }]}>
                 <Pressable style={{ width, height }} onPress={toggleDrawer} />
@@ -251,7 +251,7 @@ function CheckOut({ navigation: { goBack, navigate }}) {
                 <TotalItem title="Service Fee" value="R2.00" />
                 <TotalItem title="Delivery Fee" value="R5.00" />
                 <TotalItem title="Tax" value="R4.00" />
-                <FlatButton left="Confirm Order" right="R41.00" />
+                <FlatButton left="Pay & Submit" right="R41.00" />
             </Animated.View>
         </View>
     )

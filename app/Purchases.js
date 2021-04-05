@@ -22,10 +22,12 @@ function animate(prop, toValue) {
     }).start()
 }
 
-function  Notifications({ notifications }) {
+function  Notifications({ notifications, toggleProductRating, navigate }) {
 
     const theme = useTheme()
-    const { primary, gray, text, highlight, white } = theme.colors
+    const { primary, gray, text, highlight, white,
+        background
+    } = theme.colors
 
     const CSS = StyleSheet.create({
         wrapper: {
@@ -91,14 +93,26 @@ function  Notifications({ notifications }) {
             alignItems: "center"
         },
         commentReview: {
-            marginTop: 10
+            marginTop: 10,
+            fontWeight: "700",
+            color: text
         },
         inputFIeld: {
-            backgroundColor: white
+            // backgroundColor: white,
+            borderBottomWidth: 1,
+            borderBottomColor: gray,
+            width: width - 80,
+            marginBottom: 15
+        },
+        ratings: {
+            borderBottomColor: "rgba(0,0,0,.2)",
+            borderBottomWidth: 1,
+            borderTopColor: "rgba(0,0,0,.2)",
+            borderTopWidth: 1
         }
     })
 
-    
+    const [starRating, setStars] = useState(0)    
 
     return notifications.map(({ title, type, read, message, image}, index ) => {
 
@@ -107,30 +121,29 @@ function  Notifications({ notifications }) {
         let textColor = read ? gray : text
 
         return type === "rating" ? (
-            <View style={[CSS.reviewWrapper, { backgroundColor: white }]} key={title + index}>
+            <View style={[CSS.reviewWrapper, CSS.ratings, { backgroundColor: white }]} key={title + index}>
                 <Image source={image} style={CSS.driverImage}  />
                 <View style={CSS.infoWrapper}>
                     <Text style={[CSS.title, { color: textColor } ]}>{title}</Text>
                     <Text style={[CSS.message, { color: gray }]}>{message}</Text>
                     <View style={CSS.ratingBox}>
-                        <TouchableOpacity>
-                            <Icon name="star" size={25} color={text} />
-                        </TouchableOpacity>
-                        <TouchableOpacity>
-                            <Icon name="star" size={25} color={text} />
-                        </TouchableOpacity>
-                        <TouchableOpacity>
-                            <Icon name="star" size={25} color={text} />
-                        </TouchableOpacity>
-                        <TouchableOpacity>
-                            <Icon name="star" size={25} color={text} />
-                        </TouchableOpacity>
-                        <TouchableOpacity>
-                            <Icon name="star" size={25} color={text} />
-                        </TouchableOpacity>
+                        {[1,2,3,4,5].map(star => (
+                            <TouchableOpacity key={"rating-" + star} onPress={() => setStars(star)}>
+                                <IconB 
+                                    name={starRating >= star ? "star" : "star-border"} 
+                                    size={30} 
+                                    color={starRating >= star ? primary : text} 
+                                    />
+                            </TouchableOpacity>
+                        ))}
                     </View>
                     <Text style={CSS.commentReview}>Leave a comment</Text>
                     <TextInput multiline placeholder="write something..." style={CSS.inputFIeld} />
+                    <View style={CSS.buttonsWrapper}>
+                        <TouchableOpacity style={CSS.buttonText}>
+                            <Text style={[CSS.reviewButton, { color: primary }]}>Submit Review</Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
         ) : type === "review" ? (
@@ -140,7 +153,7 @@ function  Notifications({ notifications }) {
                     <Text style={[CSS.title, { color: textColor } ]}>Review Request</Text>
                     <Text style={[CSS.message, { color: gray }]}>{type} - {message}</Text>
                     <View style={CSS.buttonsWrapper}>
-                        <TouchableOpacity style={CSS.buttonText}>
+                        <TouchableOpacity onPress={toggleProductRating} style={CSS.buttonText}>
                             <Text style={[CSS.reviewButton, { color: primary }]}>Ok</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={CSS.buttonText}>
@@ -150,7 +163,7 @@ function  Notifications({ notifications }) {
                 </View>
             </View>
         ) : (
-            <TouchableOpacity style={[CSS.wrapper]} onPress={null} key={title + index}>
+            <TouchableOpacity style={[CSS.wrapper]} onPress={() => navigate("Order Tracker")} key={title + index}>
                 <IconB style={CSS.icon} name={icon} color={color} size={25} />
                 <View style={CSS.infoWrapper}>
                     <Text style={[CSS.title, { color: textColor } ]}>{title}</Text>
@@ -163,9 +176,9 @@ function  Notifications({ notifications }) {
     
 }
 
-function Purchases() {
+function Purchases({ navigation: { goBack, navigate }}) {
 
-    const { white, text } = useTheme().colors
+    const { white, text, dropBackground } = useTheme().colors
 
     const CSS = StyleSheet.create({
         navWrapper: {
@@ -210,6 +223,23 @@ function Purchases() {
             marginHorizontal: 16,
             marginVertical: 20,
             color: text
+        },
+
+        blocker: {
+            position: "absolute",
+            width, height,
+            top: 0,
+            backgroundColor: dropBackground
+        },
+        drawer: {
+            position: "absolute",
+            width,
+            bottom: 0,
+            paddingVertical: 20,
+            backgroundColor: white,
+            borderTopLeftRadius: 10,
+            borderTopRightRadius: 10,
+            maxHeight: height - 60
         }
 
     })
@@ -253,10 +283,30 @@ function Purchases() {
         newNot("Order 27 - @KFC", "Your order was received by Burger King", "New order", new Date(-5).toTimeString(), true),
     ]
 
+    const [rateProducts, setRateProducts] = useState(false)
+
+    const opacity = useState(new Animated.Value(0))[0]
+    const translateYDrawer = useState(new Animated.Value(height))[0]
+
+    function toggleProductRating() {
+
+        if(!rateProducts) {
+            setRateProducts(true)
+            animate(opacity, 1)
+            animate(translateYDrawer, 0)
+            return
+        }
+
+        animate(opacity, 0)
+        animate(translateYDrawer, height)
+        setTimeout(() => setRateProducts(false), 210 )
+
+    }
+
     return (
         <View style={{ flex: 1 }}>
             <View style={CSS.navWrapper}>
-                <Pressable style={CSS.backButton}>
+                <Pressable style={CSS.backButton} onPress={goBack}>
                     <IconB { ...{ name: "arrow-back-ios", color: text, size: 25}} />
                 </Pressable>
                 <View style={CSS.searchBar}>
@@ -272,7 +322,7 @@ function Purchases() {
             </View>
             <ScrollView {...{ showsHorizontalScrollIndicator: false, style: { flex: 1, backgroundColor: white }}}>
                 <Text {...{ style: CSS.title }}>January 2020</Text>
-                <Notifications notifications={notifications} />
+                <Notifications toggleProductRating={toggleProductRating} notifications={notifications} navigate={navigate} />
                 <View style={{ width, height: 70 }} />
             </ScrollView>
             <Animated.View { ...{ style: [CSS.searchingFilters, { transform: [{ translateY }]}]} }>
@@ -300,6 +350,15 @@ function Purchases() {
                     }}
                 />
             </Animated.View>
+            {rateProducts && (
+                <Animated.View style={[CSS.blocker, { opacity }]}>
+                    <Pressable onPress={toggleProductRating} style={{ width, height }} />
+                </Animated.View>
+            )}
+            <Animated.ScrollView style={[CSS.drawer, { transform: [{ translateY: translateYDrawer }]}]}>
+                <Text>You recently ordered these products.</Text>
+                <Text>lmnop</Text>
+            </Animated.ScrollView>
         </View>
     )
 }

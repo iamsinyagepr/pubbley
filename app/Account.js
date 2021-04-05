@@ -24,9 +24,9 @@ function animate(prop, toValue) {
     
 }
 
-function Input(props) {
+export function Input(props) {
 
-    const { primary, text, gray } = useTheme().colors
+    const { primary, text, gray } = props.theme || useTheme().colors
 
     const CSS = StyleSheet.create({
         wrapper: {
