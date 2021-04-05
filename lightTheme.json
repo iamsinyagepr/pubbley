@@ -1,0 +1,45 @@
+{
+    "dark": false,
+    "marginHorizontal": 15,
+    "colors": {
+        "blue": "#5155F4",
+        "gray": "#7A7A7A",
+        "yellow": "#F7DE12",
+        "black": "#141414",
+        "background": "#EDEEF2",
+        "text": "black",
+        "notification": "red",
+        "border": "#F1F1F1",
+        "error": "#EA1601",
+        "success": "#64BC26",
+        "warning": "#FAD202"
+    },
+    "sizes": {
+        "icon": 25
+    },
+    "title": {
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "marginHorizontal": 15
+    },
+    "wrapper": {
+        "flex": 1
+    },
+    "header": {
+        "alignItems": "center",
+        "flexDirection": "row",
+        "height": 50
+    },
+    "rowDisplay": {
+        "alignItems": "center",
+        "flexDirection": "row"
+    },
+    "centerContent": {
+        "justifyContent": "center",
+        "alignItems": "center"
+    },
+    "headerTitle": {
+        "fontSize":  35,
+        "fontWeight": "bold"
+    }
+}

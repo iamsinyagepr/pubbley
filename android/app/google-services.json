@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "208499863440",
+    "project_id": "pubbley",
+    "storage_bucket": "pubbley.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:208499863440:android:120f1fd5a8c9ff02cb0d15",
+        "android_client_info": {
+          "package_name": "com.pubbley"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "208499863440-b8t0eikolo8icg0g8lashjiua4s7tkus.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhyHXyJYieyiN6hljnwv753LmZkra9uz4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "208499863440-b8t0eikolo8icg0g8lashjiua4s7tkus.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
