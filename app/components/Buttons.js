@@ -1,9 +1,12 @@
 import { useTheme } from "@react-navigation/native";
 import React from "react"
-import { TouchableOpacity, Dimensions, Text, StyleSheet } from "react-native";
-const { width, height } = Dimensions.get("window")
+import { TouchableOpacity, Dimensions, Text, StyleSheet, View } from "react-native";
 
-export function FlatButton({ left, right, onPress }) {
+import Icon from "react-native-vector-icons/Feather"
+
+const { width } = Dimensions.get("window")
+
+export function FlatButton({ left, right, onPress, icon }) {
 
     const theme = useTheme()
     const { text, white } = theme.colors
@@ -27,10 +30,14 @@ export function FlatButton({ left, right, onPress }) {
         }
     })
 
+    const Button = onPress ? TouchableOpacity : View
+
     return (
-        <TouchableOpacity style={CSS.wrapper} onPress={onPress} >
-            {left && <Text style={[CSS.text, { color: white }]}>{left}</Text>}
+        <Button style={CSS.wrapper} onPress={onPress}>
+            <Text style={[CSS.text, { color: white }]}>
+             {icon && <Icon name={icon} size={16} color={white} />} {left}
+            </Text>
             {right && <Text style={[CSS.text, { color: white }]}>{right}</Text>}
-        </TouchableOpacity>
+        </Button>
     )
 }

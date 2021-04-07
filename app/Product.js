@@ -21,38 +21,34 @@ function Sizes({ }) {
 
     let sizes = [
         {
-            title: "S",
+            title: "Regular Meal",
             available: true,
-            selected: false
+            selected: false,
+            additionalCosts: 0
         },
         {
-            title: "M",
+            title: "Two For Two",
             available: true,
-            selected: true
+            selected: true,
+            additionalCosts: 10
         },
         {
-            title: "L",
+            title: "Mega Meal",
             available: true,
-            selected: false
-        },
-        {
-            title: "XL",
-            available: false,
-            selected: false
+            selected: false,
+            additionalCosts: 20
         },
     ]
 
-    const { primary, gray, white } = useTheme().colors
+    const { primary, text } = useTheme().colors
 
     const CSS = StyleSheet.create({
         itemWrapper: {
-            width: 60,
-            height: 60,
-            borderRadius: 10,
-            borderWidth: 2,
-            justifyContent: "center",
+            width,
+            paddingHorizontal: 15,
+            height: 45,
             alignItems: "center",
-            position: "relative"
+            flexDirection: "row"
         },
         Selected: {
             position: "absolute",
@@ -64,33 +60,32 @@ function Sizes({ }) {
             justifyContent: "center",
             alignItems: "center",
             backgroundColor: primary
+        },
+        radioButton: {
+            width: 30,
+            height: 30,
+            borderWidth: 2,
+            borderRadius: 50,
+            marginRight: 20
+        },
+        texts: {
+            width: width - 80,
+            justifyContent: "space-between",
+            flexDirection: "row"
         }
     })
 
-    return (
-        <FlatList 
-            data={sizes}
-            contentContainerStyle={{ height: 80, alignItems: "center"}}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={item => item.title}
-            renderItem={({ item, index }) => (
-                <TouchableOpacity style={[
-                    CSS.itemWrapper,
-                    {
-                        marginLeft: index === 0 ? 10 : 5,
-                        marginRight: index === sizes.length - 1 ? 10 : 5,
-                        borderColor: item.available ? primary : gray,
-                    }
-                ]}>
-                    <Text style={{ color: gray }}>{item.title}</Text>
-                    {item.selected && <View style={CSS.Selected} >
-                        <IconB name="done" size={15} color={white} />
-                    </View>}
-                </TouchableOpacity>
-            )}
-        />
-    )
+    return sizes.map((item) => (
+        <TouchableOpacity key={item.title} style={CSS.itemWrapper}>
+            <View style={[CSS.radioButton, { borderColor: item.selected ? primary : text }]}>
+                {item.selected && <IconB name="done" size={25} color={item.selected ? primary : text} />}
+            </View>
+            <View style={CSS.texts}>
+                <Text style={{ color: text }}>{item.title}</Text>
+                {item.additionalCosts > 0 && <Text style={{ color: primary, fontWeight: "bold" }}>+ R{item.additionalCosts}</Text>}
+            </View>
+        </TouchableOpacity>
+    ))
 }
 
 function AddOns() {
@@ -141,15 +136,13 @@ function AddOns() {
             width: width - 95
         },
         itemName: {
-            fontSize: 18,
-            fontWeight: "bold",
             color: text
         },
         itemPrice: {
             marginTop: 10,
             fontWeight: "bold",
             color: primary,
-            fontSize: 15
+            fontSize: 14
         },
         quantifyValue: {
             height: 40,
@@ -173,7 +166,7 @@ function AddOns() {
             <View style={CSS.infoWrapper} >
                 <View>
                     <Text style={CSS.itemName}>{item.name}</Text>
-                    <Text style={CSS.itemPrice}>R{item.price}.00</Text>
+                    <Text style={CSS.itemPrice}>+ R{item.price}.00</Text>
                 </View>
                 <View style={{ flexDirection: "row", alignItems: "center"}}>
                     <TouchableOpacity>
@@ -234,7 +227,7 @@ function Product({ navigation: { goBack }}) {
         },
         itemName: {
             color: white,
-            fontSize: 40,
+            fontSize: 30,
             fontWeight: "bold",
         },
         itemPrice: {
@@ -264,11 +257,12 @@ function Product({ navigation: { goBack }}) {
             borderTopLeftRadius: 10
         },
         title: {
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: "bold",
             marginHorizontal: 10,
             paddingTop: 20,
-            color: text
+            color: text,
+
         },
         subTitle: {
             paddingBottom: 20,
@@ -310,8 +304,8 @@ function Product({ navigation: { goBack }}) {
     )
 
     const opacity = scrollY.interpolate({
-        inputRange: [0, 50],
-        outputRange: [0, 0.9]
+        inputRange: [0, 250],
+        outputRange: [0, 1]
     })
 
     let inputRange = [0, height * 0.6 - 60, height * height]
@@ -335,7 +329,7 @@ function Product({ navigation: { goBack }}) {
         <View style={{ flex: 1, backgroundColor: white }}>
             <ImageBackground source={kotas} style={CSS.imageWrapper}>
                 <Animated.View style={[CSS.background, { opacity }]} />
-                <LinearGradient style={CSS.backgroundB} colors={["transparent", "rgba(0,0,0,0.5)"]} />
+                <LinearGradient style={CSS.backgroundB} colors={["transparent", "rgba(0,0,0,0.7)"]} />
                 <View style={CSS.navWrapper}>
                     <Pressable style={CSS.backButton} onPress={() => goBack()}>
                         <IconB name="arrow-back-ios" color={white} size={25} />
@@ -355,7 +349,7 @@ function Product({ navigation: { goBack }}) {
                 <Text style={CSS.title}>Add - Ons</Text>
                 <Text style={CSS.subTitle}>Select 1 Add-On for free</Text>
                 <AddOns />
-                <FlatButton left="Add To Bag" right="R25.00" />
+                <FlatButton icon="shopping-bag" left="Add To Bag" right="R25.00" />
                 <Text style={CSS.title}>Product Details</Text>
                 <Text style={CSS.subTitle}>
                     {faker.commerce.productDescription()}

@@ -1,5 +1,5 @@
 import { useTheme } from "@react-navigation/native"
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, ScrollView, Animated } from "react-native"
 
 import Icon from "react-native-vector-icons/Feather"
@@ -18,7 +18,7 @@ function animate(prop, toValue) {
     }).start()
 }
 
-function DropPoints({ navigation: { goBack } }) {
+function DropPoints({ navigation: { goBack }, route }) {
 
     const { white, text, dropBackground, gray, primary, background } = useTheme().colors
 
@@ -145,6 +145,14 @@ function DropPoints({ navigation: { goBack } }) {
         animate(textOpacity, 1)
     }
 
+    useEffect(() => {
+
+        if(route?.params?.select) {
+            toggleDrawer()
+        }
+
+    }, [route?.params?.select])
+
     const [isFocused, setIsFocused] = useState(false)
 
     function toggleFocus() {
@@ -166,6 +174,10 @@ function DropPoints({ navigation: { goBack } }) {
     const transEdit = useState(new Animated.Value(200))[0]
 
     function toggleCards(card, stateUpdate, translate) {
+
+        if(route?.params?.select) {
+            return
+        }
         
         if(card) {
             animate(translate, height)

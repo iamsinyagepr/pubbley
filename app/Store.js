@@ -89,12 +89,6 @@ function Products({ navigate }) {
 
     let products = [
         {
-            name: "Gwara-Gwara",
-            image: kotas,
-            price: 1000,
-            description: "White bread with a layer of polony and fries topped with a layer of cheese"
-        },
-        {
             name: "Kalawa Serve Me",
             image: kotas2,
             price: 5000,
@@ -105,6 +99,12 @@ function Products({ navigate }) {
             image: kotas3,
             price: 6000,
             description: "White bread with a layer of polony and fries topped with a layer of ..."
+        },
+        {
+            name: "Gwara-Gwara",
+            image: kotas,
+            price: 1000,
+            description: "White bread with a layer of polony and fries topped with a layer of cheese"
         }
     ]
 
@@ -427,7 +427,7 @@ function Store({ navigation: { navigate, goBack }}) {
         },
         background: {
             width,
-            height: 230,
+            height: 300,
             position: 'absolute',
             backgroundColor: dropBackground
         },
@@ -448,7 +448,7 @@ function Store({ navigation: { navigate, goBack }}) {
             fontWeight: 'bold',
             color: white,
             marginHorizontal: 15,
-            marginTop: 40
+            marginTop: 140
         },
         slogan: {
             color: white,
@@ -460,7 +460,7 @@ function Store({ navigation: { navigate, goBack }}) {
         itemsBackground: {
             position: 'absolute',
             bottom: 0,
-            height: height - 220,
+            height: height - 300,
             width,
             backgroundColor: white,
             borderRadius: 10
@@ -473,13 +473,13 @@ function Store({ navigation: { navigate, goBack }}) {
         },
         dummySpace: {
             width,
-            height: 140
+            height: 220
         },
         title: {
             marginVertical: 20,
             marginHorizontal: 15,
             fontWeight: 'bold',
-            fontSize: 20,
+            fontSize: 18,
             color: text
         },
         menuWrapper: {
@@ -504,23 +504,23 @@ function Store({ navigation: { navigate, goBack }}) {
     const scrollY = useState(new Animated.Value(0))[0]
 
     const opacity = scrollY.interpolate({
-        inputRange: [0, 80],
+        inputRange: [0, 100],
         outputRange: [1, 0]
     })
 
     const translateY = scrollY.interpolate({
-        inputRange: [0, 140, 400],
-        outputRange: [0, -130, -130]
+        inputRange: [0, 210, height * height],
+        outputRange: [0, -210, -210]
     })
 
     const transText = scrollY.interpolate({
-        inputRange: [0, 80],
-        outputRange: [0, -65]
+        inputRange: [0, 200],
+        outputRange: [0, -100]
     })
 
     return (
         <View style={CSS.wrapper}>
-            <ImageBackground style={{ width, height: 230, position: "relative" }} source={require("./assets/kfc.png")} >
+            <ImageBackground style={{ width, height: 300, position: "relative" }} source={burgers} >
                 <View style={CSS.background} />
                 <View style={CSS.navWrapper}>
                     <TouchableOpacity style={CSS.backButton} onPress={goBack}>
@@ -552,7 +552,8 @@ function Store({ navigation: { navigate, goBack }}) {
                             item={item}
                             images={images}
                             active={activeGroup === item.title}
-                        />}
+                            />
+                        }
                     />
                     {/* <Text style={CSS.title}>{activeGroup}</Text> */}
                     <Products navigate={navigate} />

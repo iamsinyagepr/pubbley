@@ -32,6 +32,12 @@ const theme = {
         white: "#FFFFFF",
         dropBackground: "rgba(0,0,0,0.4)",
         highlight: "#F5F5FC"
+    },
+    backButton: {
+        height: 60,
+        width: 60,
+        justifyContent: "center",
+        alignItems: "center"
     }
 }
 

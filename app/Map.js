@@ -35,7 +35,7 @@ function animate(prop, toValue) {
 }
 
 
-function SearchBar({ isSearching, nav }) {
+function SearchBar({ isSearching, nav, mapView }) {
 
     const CSS = StyleSheet.create({
         wrapper: {
@@ -72,11 +72,11 @@ function SearchBar({ isSearching, nav }) {
 
     useEffect(() => {
 
-        if(nav) animate(translateY, -10)
-        if(!nav) animate(translateY, 0)
+        if(nav && mapView) animate(translateY, -10)
+        if(!nav && mapView) animate(translateY, 0)
 
-        if(nav) animate(opacity, 0)
-        if(!nav) animate(opacity, 1)
+        if(nav && mapView) animate(opacity, 0)
+        if(!nav && mapView) animate(opacity, 1)
 
     }, [ nav ])
 
@@ -98,7 +98,7 @@ function SearchBar({ isSearching, nav }) {
         </Animated.View>
 }
 
-function Chips({ data, position, top, left, active, searching }) {
+function Chips({ data, position, top, left, active, searching, mapView }) {
 
     const theme = useTheme()
     const { white, text} = theme.colors
@@ -108,11 +108,11 @@ function Chips({ data, position, top, left, active, searching }) {
 
     useEffect(() => {
 
-        if(searching) animate(opacity, 0)
-        if(!searching) animate(opacity, 1)
+        if(searching && mapView) animate(opacity, 0)
+        if(!searching && mapView) animate(opacity, 1)
 
-        if(searching) animate(topValue, -10)
-        if(!searching) animate(topValue, 0)
+        if(searching && mapView) animate(topValue, -10)
+        if(!searching && mapView) animate(topValue, 0)
 
     }, [searching])
 
@@ -430,15 +430,9 @@ function  Notifications() {
     
 }
 
-function StoreListView() {
+function StoreListView({ navigation }) {
 
     const meals = [
-        {
-            name: "Gwara-Gwara",
-            image: kotas,
-            price: 1000,
-            company: "Kota_Too"
-        },
         {
             name: "Silly Willy",
             image: burgers,
@@ -452,6 +446,12 @@ function StoreListView() {
             company: "Fish_And_Chips"
         },
         {
+            name: "Gwara-Gwara",
+            image: kotas,
+            price: 1000,
+            company: "Kota_Too"
+        },
+        {
             name: "Onion Rings",
             image: sides,
             price: 6000,
@@ -459,7 +459,7 @@ function StoreListView() {
         }
     ]
 
-    const { text, gray } = useTheme().colors
+    const { text, gray, white } = useTheme().colors
 
     const CSS = StyleSheet.create({
         image: {
@@ -475,14 +475,31 @@ function StoreListView() {
             fontSize: 16,
             fontWeight: "600",
             color: gray
+        },
+        likes: {
+            position: "absolute",
+            top: 0,
+            right: 0,
+            fontSize: 16,
+            color: white,
+            margin: 10
         }
     })
 
     return (
         <ScrollView>
             {meals.map(meal => (
-                <TouchableOpacity style={{ marginHorizontal: 16, marginVertical: 10 }} key={meal.name}>
-                    <Image style={CSS.image} source={meal.image} />
+                <TouchableOpacity 
+                    onPress={() => navigation.navigate("store front")} 
+                    style={{ marginHorizontal: 16, marginVertical: 10 }} 
+                    key={meal.name}
+                >
+                    <View style={[CSS.image, { position: "relative" }]}>
+                        <Image style={CSS.image} source={meal.image} />
+                        <Text style={CSS.likes}>
+                            <Icon name="heart" size={16} color={white} /> 15
+                        </Text>
+                    </View>
                     <Text style={CSS.title}>
                         <Icon name="map-pin" color={text} /> {meal.company}</Text>
                     <Text style={CSS.price}>{meal.name} for R{meal.price/100}</Text>
@@ -566,7 +583,7 @@ function MapComponent({ navigation }) {
         },
         drawerTitle: {
             marginHorizontal: 16,
-            fontSize: 20,
+            fontSize: 18,
             color: text,
             paddingVertical: 20,
             fontWeight: "bold"
@@ -616,9 +633,9 @@ function MapComponent({ navigation }) {
                 />
             </Animated.View>
             <Animated.View style={[CSS.listView, { transform: [{ translateX }]}]}>
-                <StoreListView />
+                <StoreListView navigation={navigation} />
             </Animated.View>
-            <SearchBar isSearching={setSearching} nav={nav} />
+            <SearchBar isSearching={setSearching} nav={nav} mapView={mapView} />
 
             <Chips 
                 data={[
@@ -626,6 +643,7 @@ function MapComponent({ navigation }) {
                 ]}
                 active={"Fast Food"}
                 searching={searching || nav}
+                mapView={mapView}
                 position="absolute" top={80} left={0}
             />
 

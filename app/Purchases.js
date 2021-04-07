@@ -25,9 +25,7 @@ function animate(prop, toValue) {
 function  Notifications({ notifications, toggleProductRating, navigate }) {
 
     const theme = useTheme()
-    const { primary, gray, text, highlight, white,
-        background
-    } = theme.colors
+    const { primary, gray, text, highlight, white } = theme.colors
 
     const CSS = StyleSheet.create({
         wrapper: {
