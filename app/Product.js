@@ -38,6 +38,18 @@ function Sizes({ }) {
             selected: false,
             additionalCosts: 20
         },
+        {
+            title: "Mega Meal2",
+            available: true,
+            selected: false,
+            additionalCosts: 20
+        },
+        {
+            title: "Mega Meal3",
+            available: true,
+            selected: false,
+            additionalCosts: 20
+        },
     ]
 
     const { primary, text } = useTheme().colors
@@ -96,7 +108,8 @@ function AddOns() {
         {
             name: "Onion Rings",
             image: rings,
-            price: 20
+            price: 20,
+            selected: true
         },
         {
             name: "Fries",
@@ -111,29 +124,16 @@ function AddOns() {
             // height: 110,
             width,
             alignItems: "center",
-            marginVertical: 10
-        },
-        image: {
-            width: 70,
-            height: 70,
-            borderRadius: 20,
-            marginHorizontal: 10
-        },
-        checkBox: {
-            width: 25,
-            height: 25,
-            borderRadius: 5,
-            borderWidth: 2,
-            position: "absolute",
-            bottom: -5,
-            right: -5,
-            backgroundColor: white
+            marginVertical: 10,
+            width: width - 30,
+            marginHorizontal: 15
         },
         infoWrapper: {
             flexDirection: "row",
             justifyContent: "space-between",
             alignItems: "center",
-            width: width - 95
+            marginLeft: 16,
+            width: width - 30 - 30 - 15
         },
         itemName: {
             color: text
@@ -157,18 +157,26 @@ function AddOns() {
             color: white,
             fontSize: 20,
             fontWeight: "bold"
-        }
+        },
+        radioButton: {
+            width: 30,
+            height: 30,
+            borderWidth: 2,
+            borderRadius: 50
+        },
     })
 
     return addOns.map((item) => (
         <View key={item.name} style={CSS.wrapper}>
-            <Image source={item.image} style={CSS.image} />
+            <View style={[CSS.radioButton, { borderColor: item.selected ? primary : text }]}>
+                {item.selected && <IconB name="done" size={25} color={item.selected ? primary : text} />}
+            </View>
             <View style={CSS.infoWrapper} >
                 <View>
                     <Text style={CSS.itemName}>{item.name}</Text>
                     <Text style={CSS.itemPrice}>+ R{item.price}.00</Text>
                 </View>
-                <View style={{ flexDirection: "row", alignItems: "center"}}>
+                {item.selected && <View style={{ flexDirection: "row", alignItems: "center"}}>
                     <TouchableOpacity>
                         <Icon name="minus" size={25} color={text} />
                     </TouchableOpacity>
@@ -178,7 +186,7 @@ function AddOns() {
                     <TouchableOpacity>
                         <Icon name="plus" size={25} color={text} />
                     </TouchableOpacity>
-                </View>
+                </View>}
             </View>
         </View>
     ))
@@ -192,8 +200,9 @@ function Product({ navigation: { goBack }}) {
     const CSS = StyleSheet.create({
         imageWrapper: {
             width,
-            height: height * 0.6,
-            position: "relative"
+            height: 200,
+            position: "relative",
+            backgroundColor: text
         },
         backButton: {
             height: 60,
@@ -236,6 +245,10 @@ function Product({ navigation: { goBack }}) {
             color: white,
             top: -10
         },
+        toBagButton: {
+            position: "absolute",
+            bottom: 0
+        },
 
         productData: {
             position: "absolute",
@@ -245,11 +258,11 @@ function Product({ navigation: { goBack }}) {
         },
         dummySpace: {
             width,
-            height: height * 0.51
+            height: 150
         },
         slideBackground: {
             position: "absolute",
-            bottom: -height * 0.53,
+            bottom: -150,
             width,
             height: height - 60,
             backgroundColor: white,
@@ -303,58 +316,55 @@ function Product({ navigation: { goBack }}) {
         { useNativeDriver: true }
     )
 
-    const opacity = scrollY.interpolate({
-        inputRange: [0, 250],
-        outputRange: [0, 1]
-    })
-
-    let inputRange = [0, height * 0.6 - 60, height * height]
+    let inputRange = [0, 150, height * height]
 
     const translateTitles = scrollY.interpolate({
         inputRange,
-        outputRange: [0, -height * 0.40, -height * 0.40 ]
+        outputRange: [0, -95, -95 ]
     })
 
-    const opacityTitles = scrollY.interpolate({
+    const scale = scrollY.interpolate({
         inputRange,
-        outputRange: [1, 0, 0]
+        outputRange: [1, 0.5, 0.5]
     })
 
     const translateY = scrollY.interpolate({
         inputRange,
-        outputRange: [0, -height * 0.4 - 70, -height * 0.4 - 70]
+        outputRange: [0, -130 , -130]
     })
 
     return (
         <View style={{ flex: 1, backgroundColor: white }}>
-            <ImageBackground source={kotas} style={CSS.imageWrapper}>
-                <Animated.View style={[CSS.background, { opacity }]} />
-                <LinearGradient style={CSS.backgroundB} colors={["transparent", "rgba(0,0,0,0.7)"]} />
+            <View style={CSS.imageWrapper}>
                 <View style={CSS.navWrapper}>
                     <Pressable style={CSS.backButton} onPress={() => goBack()}>
                         <IconB name="arrow-back-ios" color={white} size={25} />
                     </Pressable>
                 </View>
-                <Animated.View pointerEvents="none" style={[CSS.infoBox, { opacity: opacityTitles,transform: [{ translateY: translateTitles }] }]}>
+                <Animated.View pointerEvents="none" style={[CSS.infoBox, { transform: [{ translateY: translateTitles }, { scale }] }]}>
                     <Text style={CSS.itemName}>Burger Name</Text>
                     <Text style={CSS.itemPrice}>R25.55</Text>
                 </Animated.View>
-            </ImageBackground>
+            </View>
             <Animated.View style={[CSS.slideBackground, { transform: [{ translateY }]}]} />
             <Animated.ScrollView style={CSS.productData} showsVerticalScrollIndicator={false} onScroll={scrolling}>
                 <View style={CSS.dummySpace} />
+                <Text style={CSS.title}>Product Info</Text>
+                <Text style={CSS.subTitle}>
+                    {faker.commerce.productDescription()}
+                </Text>
                 <Text style={CSS.title}>Sizes</Text>
                 <Text style={CSS.subTitle}>Select meal size</Text>
                 <Sizes />
                 <Text style={CSS.title}>Add - Ons</Text>
                 <Text style={CSS.subTitle}>Select 1 Add-On for free</Text>
                 <AddOns />
-                <FlatButton icon="shopping-bag" left="Add To Bag" right="R25.00" />
-                <Text style={CSS.title}>Product Details</Text>
-                <Text style={CSS.subTitle}>
-                    {faker.commerce.productDescription()}
-                </Text>
+                <View style={{ width, height: 90}} />
             </Animated.ScrollView>
+            <View style={CSS.toBagButton}>
+                <LinearGradient style={{ position: "absolute", height: 70, width, bottom: 0 }} colors={["transparent", white,  white]} />
+                <FlatButton icon="shopping-bag" left="Add To Bag" right="R25.00" />
+            </View>
             <View style={CSS.quantityWrapper}>
                 <TouchableOpacity style={CSS.controller}>
                     <Icon name="minus" size={20} color={text} />

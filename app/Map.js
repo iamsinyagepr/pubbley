@@ -627,10 +627,10 @@ function MapComponent({ navigation }) {
     return (
         <View style={{ flex: 1}}>
             <Animated.View style={{ transform: [{ translateX: translateMap }]}}>
-                <Map provider={PROVIDER_GOOGLE}
+                {/* <Map provider={PROVIDER_GOOGLE}
                     style={{ height, width }}
                     region={region}
-                />
+                /> */}
             </Animated.View>
             <Animated.View style={[CSS.listView, { transform: [{ translateX }]}]}>
                 <StoreListView navigation={navigation} />

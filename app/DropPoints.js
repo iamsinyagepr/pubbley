@@ -2,6 +2,9 @@ import { useTheme } from "@react-navigation/native"
 import React, { useState, useEffect } from "react"
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Dimensions, ScrollView, Animated } from "react-native"
 
+import Map, { Marker, PROVIDER_GOOGLE } from "react-native-maps"
+import geo from "@react-native-community/geolocation"
+
 import Icon from "react-native-vector-icons/Feather"
 import IconB from "react-native-vector-icons/MaterialIcons"
 
@@ -25,7 +28,9 @@ function DropPoints({ navigation: { goBack }, route }) {
     const CSS = StyleSheet.create({
         headerWrapper: {
             flexDirection: "row",
-            alignItems: "center"
+            alignItems: "center",
+            position: "absolute",
+            top: 0
         },
         searchField: {
             backgroundColor: white,
@@ -122,6 +127,16 @@ function DropPoints({ navigation: { goBack }, route }) {
             borderTopLeftRadius: 10,
             backgroundColor: white,
             paddingTop: 30
+        },
+
+        marker: {
+            backgroundColor: primary,
+            width: 40,
+            height: 40,
+            borderRadius: 50,
+            justifyContent: "center",
+            alignItems: "center",
+            position: "relative"
         }
     })
 
@@ -195,9 +210,34 @@ function DropPoints({ navigation: { goBack }, route }) {
     const setLocation = () => toggleCards(locationCard, setLocationCard, transCard)
     const editLocation = () => toggleCards(locationEditCard, setLocationEditCard, transEdit)
 
+    const [region, setRegion] = useState({
+        latitude: 37.78825,
+        longitude: -122.4324,
+        latitudeDelta: 0.0922,
+        longitudeDelta: 0.0421
+    })
+
+    useEffect(() => {
+
+        geo.getCurrentPosition(({ coords: { latitude, longitude }}) => {
+            setRegion({ ...region,  latitude, longitude })
+        })
+
+    }, [])
+
 
     return (
         <View style={{ flex: 1, backgroundColor: background }}>
+            <Map provider={PROVIDER_GOOGLE}
+                    style={{ height, width }}
+                    region={region}
+            >
+                <Marker coordinate={region}>
+                    <View style={CSS.marker}>
+                        <Icon name="home" color={white} size={25} />
+                    </View>
+                </Marker>
+            </Map>
             <View style={CSS.headerWrapper}>
                 <TouchableOpacity onPress={goBack} style={CSS.backButton}>
                     <IconB name="arrow-back-ios" color={text} size={25} />

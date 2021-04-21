@@ -1,13 +1,17 @@
 import { useTheme } from "@react-navigation/native";
 import React from "react"
 import { useState } from "react";
-import { Text, TouchableOpacity, View, StyleSheet, Dimensions, ScrollView, Animated, Pressable } from "react-native";
+import { Text, TouchableOpacity, View, StyleSheet, Dimensions, ScrollView, Animated, 
+    Pressable, Image
+} from "react-native";
 
 import Icon from "react-native-vector-icons/Feather"
 import IconB from "react-native-vector-icons/MaterialIcons"
+
 import { TotalItem } from "./CheckOut";
 import { FlatButton } from "./components/Buttons";
 
+import driver from "./assets/driver.jpg"
 
 const { width, height } = Dimensions.get("window")
 
@@ -151,10 +155,40 @@ function OrderTracker({ navigation: { goBack }}) {
             position: "absolute",
             bottom: 0,
             backgroundColor: white,
-            paddingVertical: 30,
+            paddingTop: 30,
             width,
             borderTopLeftRadius: 10,
             borderTopRightRadius: 10
+        },
+
+        driver: {
+            flexDirection: "row",
+            marginBottom: 20
+        },
+        image: {
+            width: 95,
+            height: 95,
+            marginHorizontal: 16,
+            borderRadius: 50
+        },
+        driverTitle: {
+            fontSize: 16,
+            fontWeight: "bold",
+            color: text
+        },
+        status: {
+            color: primary
+        },
+        buttons: {
+            width: 100,
+            height: 40,
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius: 10,
+            borderColor: text,
+            borderWidth: 1,
+            marginVertical: 10,
+            marginRight: 10
         }
     })
 
@@ -168,12 +202,21 @@ function OrderTracker({ navigation: { goBack }}) {
             animate(translateY, height)
             animate(opacity, 0)
             setTimeout(() => setTrackInfo(false), 200)
+            return
         }
 
-        setTrackInfo(true)
         animate(translateY, 0)
         animate(opacity, 1)
+        setTrackInfo(true)
     }
+
+    const address = (
+        <View style={{ marginHorizontal: 16, marginBottom: 30 }}>
+            <Text style={CSS.orderTitle}>Delivery Address</Text>
+            <Text style={CSS.orderSubText}>The angel street, Dzindi, Limpopo</Text>
+            <Text style={[CSS.orderSubText, { color: primary, marginTop: 20 }]}>Call when at the gate</Text>
+        </View>
+    )
 
     return (
         <View style={{ flex: 1, backgroundColor: text }}>
@@ -199,11 +242,7 @@ function OrderTracker({ navigation: { goBack }}) {
                 <Text style={CSS.titleBar}><Icon name="shopping-bag" size={16}/> Your Bag</Text>
                 <OrderItems navigate={null} />
                 <Text style={CSS.titleBar}>Delivery Info</Text>
-                <View style={{ marginHorizontal: 16, marginBottom: 30 }}>
-                    <Text style={CSS.orderTitle}>Delivery Address</Text>
-                    <Text style={CSS.orderSubText}>The angel street, Dzindi, Limpopo</Text>
-                    <Text style={[CSS.orderSubText, { color: primary, marginTop: 20 }]}>Call when at the gate</Text>
-                </View>
+                {address}
                 <TotalItem title="Distance" value="20km" />
                 <TotalItem title="Urgency" value="ASAP" />
                 <TotalItem title="Delivery Fee" value="R10.00" />
@@ -221,7 +260,25 @@ function OrderTracker({ navigation: { goBack }}) {
                 <Pressable style={{ width, height }} onPress={trackOrder} />
             </Animated.View>}
             <Animated.View style={[CSS.trackerInfo, { transform: [{ translateY }] }]}>
-
+                <View style={CSS.driver}>
+                    <Image style={CSS.image} source={driver} />
+                    <View>
+                        <View>
+                            <Text style={CSS.driverTitle}>Khaya Thapelo</Text>
+                            <Text style={CSS.status}>Status: On my way to you</Text>
+                        </View>
+                        <View style={{ flexDirection: "row" }}>
+                            <TouchableOpacity style={CSS.buttons}>
+                                <Text style={{ color: text }}><Icon name="phone"/> Call</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={CSS.buttons}>
+                                <Text style={{ color: text }}><Icon name="message-circle" /> Chat</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+                {address}
+                <FlatButton left="Show On Map" />
             </Animated.View>
         </View>
     )

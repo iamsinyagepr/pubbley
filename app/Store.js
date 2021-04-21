@@ -34,26 +34,26 @@ function animate(prop, toValue) {
 
 function MenuItem({ item, index, images, active, toggle }) {
 
-    const { text, white, gray } = useTheme().colors
+    const { text, primary, gray } = useTheme().colors
 
     const CSS = StyleSheet.create({
         //
         menuItemItem: {
             height: 85,
             width: 85,
-            borderRadius: 20
         },
         menuTitle: {
             textAlign: 'center',
-            fontSize: 16,
+            // fontSize: 16,
             fontWeight: 'bold',
-            color: white
+            color: active ? primary : gray
         },
         wrapper: {
-            backgroundColor: active ? text : gray,
-            borderRadius: 50,
-            paddingHorizontal: 30,
-            paddingVertical: 10
+            paddingHorizontal: 20,
+            paddingVertical: 10,
+            borderWidth: 2,
+            borderColor: active ? primary : gray,
+            borderRadius: 50
         }
     })
 
@@ -72,15 +72,17 @@ function MenuItem({ item, index, images, active, toggle }) {
 
     return (
         <Animated.View style={[CSS.wrapper, {
-                marginLeft: index === 0 ? 10 : active ? 15  : 5,
-                marginRight: index === images.length  - 1 ? 10 : active ? 15  : 5,
-                transform: [{ scale }],
+                marginLeft: index === 0 ? 10 : active ? 15  : 0,
+                marginRight: index === images.length  - 1 ? 10 : active ? 15  : 10,
+                transform: [{ scale }]
             }
         ]}>
             <TouchableOpacity onPress={() => toggle(item.title)}>
-                {/* <Image source={item.image} style={CSS.menuItemItem} /> */}
-               <Animated.Text style={[CSS.menuTitle  ]}>{item.title}</Animated.Text>
+               <Text style={[CSS.menuTitle  ]}>
+                    <Icon name="filter" color={ active ? primary : gray} />  {item.title}
+                </Text>
             </TouchableOpacity>
+            {/* {item.image && <Image source={item.image} style={CSS.menuItemItem} />} */}
         </Animated.View>
     )
 }
@@ -105,7 +107,19 @@ function Products({ navigate }) {
             image: kotas,
             price: 1000,
             description: "White bread with a layer of polony and fries topped with a layer of cheese"
-        }
+        },
+        {
+            name: "Gwara-Gwarsa",
+            image: kotas,
+            price: 1000,
+            description: "White bread with a layer of polony and fries topped with a layer of cheese"
+        },
+        {
+            name: "Gwara-Gwadra",
+            image: kotas,
+            price: 1000,
+            description: "White bread with a layer of polony and fries topped with a layer of cheese"
+        },
     ]
 
     const theme = useTheme()
@@ -113,20 +127,28 @@ function Products({ navigate }) {
 
     const CSS = StyleSheet.create({
         wrapper: {
-            height: 90,
+            // height: 90,
             width: width - 20,
             marginHorizontal: 10,
             marginVertical: 5,
-            flexDirection: 'row'
+            flexDirection: 'row',
+            justifyContent: "space-between"
         },
         image: {
-            width: 85,
-            height: 85,
-            borderRadius: 20
+            width: 70,
+            height: 70,
+            margin: 10
         },
         infoWrapper: {
-            marginLeft: 10,
-            width: width - 110
+            // marginHorizontal: 10
+            paddingBottom: 15,
+        },
+        divider: {
+            width: width - 20,
+            height: 1,
+            marginHorizontal: 10,
+            marginBottom: 15,
+            backgroundColor:  "rgb(200,200,200)"
         },
         title: {
             fontWeight: "bold",
@@ -140,20 +162,27 @@ function Products({ navigate }) {
         price: {
             fontWeight: "bold",
             fontSize: 16,
-            marginTop: 5,
+            marginTop: 10,
             color: primary
         }
     })
 
+    let wth = width - 20
+
     return products.map((item) => (
-            <TouchableOpacity style={CSS.wrapper} key={item.name} onPress={() => navigate("product view")}>
-                <Image style={CSS.image} source={item.image} />
-                <View style={CSS.infoWrapper}>
+        <View key={item.name}>
+            <TouchableOpacity style={CSS.wrapper} onPress={() => navigate("product view")}>
+                <View style={[CSS.infoWrapper, {
+                    width: item.image ? wth - 90 : wth
+                }]}>
                     <Text style={CSS.title}>{item.name}</Text>
-                    <Text style={CSS.desc}>{item.description}</Text>
-                    <Text style={CSS.price}>R{item.price}</Text>
+                    <Text style={CSS.desc} numberOfLines={2}>{item.description}</Text>
+                    <Text style={CSS.price}>R{item.price/100}.00</Text>
                 </View>
+                {item.image && <Image style={CSS.image} source={item.image} />}
             </TouchableOpacity>
+            <View style={CSS.divider} />
+        </View>
         )
     )
     
@@ -429,7 +458,7 @@ function Store({ navigation: { navigate, goBack }}) {
             width,
             height: 300,
             position: 'absolute',
-            backgroundColor: dropBackground
+            backgroundColor: text
         },
         navWrapper: {
             justifyContent: 'space-between',
@@ -454,6 +483,13 @@ function Store({ navigation: { navigate, goBack }}) {
             color: white,
             fontSize: 16,
             marginHorizontal: 15
+        },
+
+        menuBar: {
+            alignItems: 'center',
+            height: 50, 
+            marginBottom: 30,
+            // backgroundColor: "rgb(240,240,240)"
         },
 
         //bottom
@@ -503,25 +539,37 @@ function Store({ navigation: { navigate, goBack }}) {
     const [showCart, setShowCart] = useState(false)
     const scrollY = useState(new Animated.Value(0))[0]
 
-    const opacity = scrollY.interpolate({
-        inputRange: [0, 100],
-        outputRange: [1, 0]
+    const inputRange = [0, 210, height * height]
+
+    const scale = scrollY.interpolate({
+        inputRange,
+        outputRange: [1, 0.7, 0.7]
     })
 
     const translateY = scrollY.interpolate({
-        inputRange: [0, 210, height * height],
+        inputRange,
         outputRange: [0, -210, -210]
     })
 
+    const opacity = scrollY.interpolate({
+        inputRange,
+        outputRange: [0.4, 1, 1]
+    })
+
     const transText = scrollY.interpolate({
-        inputRange: [0, 200],
-        outputRange: [0, -100]
+        inputRange,
+        outputRange: [0, -180, -180]
+    })
+
+    const transTextX = scrollY.interpolate({
+        inputRange,
+        outputRange: [0, -20, -20]
     })
 
     return (
         <View style={CSS.wrapper}>
             <ImageBackground style={{ width, height: 300, position: "relative" }} source={burgers} >
-                <View style={CSS.background} />
+                <Animated.View style={[CSS.background, { opacity }]} />
                 <View style={CSS.navWrapper}>
                     <TouchableOpacity style={CSS.backButton} onPress={goBack}>
                         <IconB name="arrow-back-ios" color={white} size={25} />
@@ -530,7 +578,7 @@ function Store({ navigation: { navigate, goBack }}) {
                         <Icon name="shopping-cart" color={white} size={25} />
                     </TouchableOpacity>
                 </View>
-                <Animated.View pointerEvents="none" style={{ opacity, transform: [{ translateY: transText }] }}>
+                <Animated.View pointerEvents="none" style={{ transform: [{ translateY: transText }, { scale }, { translateX: transTextX}] }}>
                     <Text style={CSS.header}>KFC - Thohoyandou</Text>
                     <Text style={CSS.slogan}>Finger likin good</Text>
                 </Animated.View>
@@ -541,7 +589,7 @@ function Store({ navigation: { navigate, goBack }}) {
                     <View style={CSS.dummySpace} />
                     <Text style={CSS.title}>Our Menu</Text>
                     <FlatList
-                        contentContainerStyle={{ alignItems: 'center', height: 50, marginBottom: 30 }}
+                        contentContainerStyle={CSS.menuBar}
                         data={images}
                         horizontal
                         showsHorizontalScrollIndicator={false}

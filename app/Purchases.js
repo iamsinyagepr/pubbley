@@ -361,4 +361,4 @@ function Purchases({ navigation: { goBack, navigate }}) {
     )
 }
 
-export default Purchases
+export default Purchases;
